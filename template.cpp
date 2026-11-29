@@ -24,8 +24,8 @@ template<typename T> using minpq=priority_queue<T,vector<T>,greater<T>>;
 #define END(x) cout<<(x)<<el, exit(0)
 #define debug(x) cerr<<#x<<" = "<<x<<el
 
-[[maybe_unused]] const int inf = 1073741823;
-[[maybe_unused]] const ll infl = 1LL << 60;
+[[maybe_unused]] const int INF = 1073741823;
+[[maybe_unused]] const ll INFL = 1LL << 60;
 
 std::string i128_to_str(const __int128_t &target){
     std::string res_str;
