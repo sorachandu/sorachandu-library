@@ -6,6 +6,6 @@ using ll=long long;
 template<typename T1,typename T2>inline bool chmin(T1 &a,T2 b){ return (a>b?a=b,true:false); }
 template<typename T1,typename T2>inline bool chmax(T1 &a,T2 b){ return (a<b?a=b,true:false); }
 int main(){
-    cin.tie(nullptr)->ios::sync_with_stdio(false); 
+    cin.tie(nullptr)->ios::sync_with_stdio(false);
     
 }
