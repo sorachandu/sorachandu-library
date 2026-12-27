@@ -19,5 +19,3 @@ sorachanduの競プロ用C++ライブラリです。
 ドキュメントの生成・確認方法は[執筆ガイド](notes/Documentation.md)を参照してください。
 
 検証の実行方法と公式検証・ローカルテスト・使用例の区分は [verify/README.md](verify/README.md) を参照してください。
-
-ドキュメント及びコード内コメントの日本語の推敲には [yomiyasu](https://github.com/nanaism/yomiyasu) を使用しています。
