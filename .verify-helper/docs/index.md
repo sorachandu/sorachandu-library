@@ -12,6 +12,8 @@ assert・ランダムテストは別途、GitHub Actionsの `Run local tests` �
 - [検証の実行方法と対象](https://github.com/sorachandu/sorachandu-library/blob/main/verify/README.md)
 - [test.cpp が無いものの使用例（/examples）](https://github.com/sorachandu/sorachandu-library/tree/main/examples)
 
+- [提出用テンプレート（template.cpp）の整形版とタプルの入出力]({{ '/template.cpp.html' | relative_url }})
+
 ## 使い方から探す
 
 各ページにAPI・計算量・前提条件・使用例・検証範囲をまとめています。
