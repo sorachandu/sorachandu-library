@@ -2,28 +2,31 @@
 
 競技プログラミング用のC++ライブラリです。
 
-このサイトの ✔ はverification-helperによる公式問題の検証成功、⚠ は対応する公式検証がないことを示します。
+✔ はverification-helperによる公式問題の検証成功を、⚠ は対応する公式検証がないことを示します。
 なお、 ✔ はヘッダの全機能が検証済みであることを意味しません。例えば `FastPrimeFact.hpp` の公式検証は素数判定が対象です。
 
 assert・ランダムテストは別途、GitHub Actionsの `Run local tests` で実行しています。
-ローカルテストの成否はこのサイトのアイコンには反映しません。
+ローカルテストの成否はアイコンには反映されていません。
 
 - [CIの実行結果](https://github.com/sorachandu/sorachandu-library/actions/workflows/verify.yml)
 - [検証の実行方法と対象](https://github.com/sorachandu/sorachandu-library/blob/main/verify/README.md)
 - [test.cpp が無いものの使用例（/examples）](https://github.com/sorachandu/sorachandu-library/tree/main/examples)
 
-- [提出用テンプレート（template.cpp）の整形版とタプルの入出力]({{ '/template.cpp.html' | relative_url }})
+- [提出用テンプレート（template.cpp）の整形版]({{ '/template.cpp.html' | relative_url }})
 
 ## 使い方から探す
 
 各ページにAPI・計算量・前提条件・使用例・検証範囲をまとめています。
-添字は原則0-indexed、区間は半開区間です。例外は各ページで明記します。
+添字は原則0-indexed、区間は半開区間です。例外は各ページで明記しています。
 
 ### 区間クエリ・集合・遷移
 
 - [LazySegmentTree：区間更新・区間積・境界探索]({{ '/data_structure/LazySegmentTree.hpp.html' | relative_url }})
 - [SegmentTree：点更新・区間積・境界探索]({{ '/data_structure/SegmentTree.hpp.html' | relative_url }})
+- [DynamicSegmentTree：巨大な添字範囲での点代入・区間積・境界探索]({{ '/data_structure/DynamicSegmentTree.hpp.html' | relative_url }})
+- [DynamicLazySegmentTree：巨大な添字範囲での区間更新・区間積・境界探索]({{ '/data_structure/DynamicLazySegmentTree.hpp.html' | relative_url }})
 - [FenwickTree：点更新・区間和・境界探索]({{ '/data_structure/FenwickTree.hpp.html' | relative_url }})
+- [DynamicFenwickTree：座標圧縮なしで疎な座標の点更新・区間和・境界探索]({{ '/data_structure/DynamicFenwickTree.hpp.html' | relative_url }})
 - [TopKSum：挿入・削除に対応する上位 K 個・下位 K 個の和]({{ '/data_structure/TopKSum.hpp.html' | relative_url }})
 - [WaveletMatrix：静的区間のk番目・頻度・前後の値]({{ '/data_structure/WaveletMatrix.hpp.html' | relative_url }})
 - [DisjointSparseTable：静的区間積]({{ '/data_structure/DisjointSparseTable.hpp.html' | relative_url }})
@@ -82,6 +85,6 @@ assert・ランダムテストは別途、GitHub Actionsの `Run local tests` �
 
 ## ドキュメントの更新
 
-説明の原稿は各ヘッダと同じディレクトリにある同名のMarkdownです。
+ドキュメントは各ヘッダと同じディレクトリにある同名のMarkdownです。
 `documentation_of`でヘッダに対応付け、`oj-verify docs`でソース・検証情報と統合します。
 フォルダは大まかな分類とし、複数の用途から探したい場合はこの索引で補います。

@@ -1,10 +1,14 @@
 # Gemini への依頼手順
 
-WSL で [公式手順](https://antigravity.google/docs/getting-started/?tab=cli) に従って agy を導入する。初回は空の一時ディレクトリで本人が `agy login` を実行し、Google AI Pro のアカウントと既存枠の利用を確認する。認証コードをチャットに貼らない。
+WSL で [公式手順](https://antigravity.google/docs/getting-started/?tab=cli) に従って agy を導入する。初回は空の一時ディレクトリで本人が `agy login` を実行し、Google AI Pro のアカウントと既存枠の利用を確認する。
 
 初回と環境変更時は `agy --help` と `agy models` でオプションと必要な gemini-4-neon-high / low / medium の ID を確認する。リポジトリのルートで `python3 .agents/scripts/Gemini.py probe --timeout 30` が OK を返してから資料を渡す。認証やホームへの書き込みが制限される場合は Codex の承認手順に従う。従量課金 API や別モデルに切り替えない。
 
-Google に送信できる公開資料だけを選び、ファイル名を付けて標準入力にまとめる。未公開情報、認証情報、環境変数、無関係な差分は含めない。入力は UTF-8 で 120000 バイトまで。agy の引数や会話履歴にも残り得る。例は次のとおり。
+本リポジトリで公開を予定している競技プログラミング用のライブラリ、検証コード、関連ドキュメントについては、新規作成・未コミット・未公開の状態を含め、レビューおよび文書作成の目的で Google Gemini に送信することを許可する。
+認証情報、秘密情報、環境変数、個人情報、
+無関係なファイルは送信対象に含めない。
+
+Google に送信したい資料を選び、ファイル名を付けて標準入力にまとめる。入力は UTF-8 で 120000 バイトまで。agy の引数や会話履歴にも残り得る。例は次のとおり。
 
 ```bash
 python3 .agents/scripts/Gemini.py consult <<'INPUT'

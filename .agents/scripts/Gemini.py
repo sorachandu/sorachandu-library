@@ -118,7 +118,7 @@ def run(task, prompt, timeout):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=TASKS)
-    parser.add_argument("--timeout", type=int, default=180)
+    parser.add_argument("--timeout", type=int, default=420)
     options = parser.parse_args()
     try:
         data = "" if options.task == "probe" else sys.stdin.read()
