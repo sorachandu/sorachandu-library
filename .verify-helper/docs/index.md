@@ -36,6 +36,8 @@ assert・ランダムテストは別途、GitHub Actionsの `Run local tests` �
 - [DynamicPointAddRectangleSum：オンライン点加算・長方形和]({{ '/data_structure/DynamicPointAddRectangleSum.hpp.html' | relative_url }})
 - [RangeDistinctCount：区間・値域内の種類数]({{ '/data_structure/RangeDistinctCount.hpp.html' | relative_url }})
 - [Doubling：遷移関数の繰り返し]({{ '/data_structure/Doubling.hpp.html' | relative_url }})
+- [RadixMask：K 進数の状態圧縮 DP で各桁を読み書きする]({{ '/utility/RadixMask.hpp.html' | relative_url }})
+- [TernaryMask：3 進数の状態圧縮 DP で同じ値の桁を取り出し、複数の桁を一括更新する]({{ '/utility/TernaryMask.hpp.html' | relative_url }})
 - [Mo：オフライン区間クエリ]({{ '/utility/Mo.hpp.html' | relative_url }})
 
 ### 連結性・グラフ
