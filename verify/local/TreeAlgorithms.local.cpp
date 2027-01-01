@@ -20,6 +20,35 @@ int main() {
         assert((h.heavy_path(1) == std::vector<int>{1}));
         assert((h.heavy_path(3,true) == std::vector<int>{0,2,3}));
     }
+    // 長いパスと星形の木で、深さと次数が大きい場合を確認する。
+    for (bool path : {true, false}) {
+        constexpr int n = 200000;
+        std::vector<std::vector<std::pair<int, int>>> g(n);
+        for (int v = 1; v < n; ++v) {
+            int u = path ? v - 1 : 0;
+            g[u].emplace_back(v, v);
+            g[v].emplace_back(u, ~v);
+        }
+        const auto dp = sora::rerootingdp<int, int>(
+            [](int x, int y) { return x + y; }, 0,
+            [](int x, int) { return x; }, [](int x, int) { return x + 1; }, g);
+        for (int v = 1; v < n; ++v) {
+            assert(dp(v) == n);
+            assert(dp(v, 0) == (path ? 1 : n - 1));
+            assert(dp(n - 1, v) == (path || v == n - 1 ? v + 1 : 1));
+            assert(dp.is_in_subtree(0, v) && !dp.is_in_subtree(v, v));
+            assert(dp.is_in_subtree(1, v) == (path && v > 1));
+        }
+    }
+    {
+        // 空積は true。頂点 1 を含む部分木だけが false になる。
+        struct Flag { explicit Flag(bool x) : ok(x) {} bool ok; };
+        std::vector<std::vector<std::pair<int, int>>> g{{{1, 0}}, {{0, ~0}}};
+        sora::RerootingResult<Flag> dp(
+            [](auto x, auto y) { return x && y; }, true,
+            [](Flag x, int) { return x.ok; }, [](bool x, int v) { return Flag(x && v != 1); }, g);
+        assert(!dp(0).ok && !dp(1).ok && dp(1, 0).ok && !dp(0, 1).ok);
+    }
     std::mt19937 rng(98125);
     auto op = [](EdgeValue a, EdgeValue b) { return EdgeValue{a.count+b.count, a.sum+b.sum}; };
     auto put_vertex = [](EdgeValue a, int v) { return VertexValue{a.count+1,a.sum+v+1}; };
@@ -36,6 +65,15 @@ int main() {
         for (auto& neighbors : g) std::shuffle(neighbors.begin(), neighbors.end(), rng);
         for (int base : {0,n-1}) {
             const auto result = sora::rerootingdp<VertexValue,EdgeValue>(op, EdgeValue{}, put_edge, put_vertex, g, base);
+            for (int r = 0; r < n; ++r) {
+                std::vector<bool> descendant(n);
+                auto visit = [&](auto&& self, int v, int p, bool below) -> void {
+                    descendant[v] = below;
+                    for (auto [w, id] : g[v]) if (w != p) self(self, w, v, below || v == r);
+                };
+                visit(visit, base, -1, false);
+                for (int v = 0; v < n; ++v) assert(result.is_in_subtree(r, v) == descendant[v]);
+            }
             for (int root = 0; root < n; ++root) {
                 std::vector<VertexValue> expected(n);
                 auto dfs = [&](auto&& self, int v, int parent) -> VertexValue {
