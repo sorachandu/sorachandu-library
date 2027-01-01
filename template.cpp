@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
-#pragma region templates
 // ライブラリ出典: https://sorachandu.github.io/sorachandu-library/
+#pragma region templates
 struct Init{Init(){std::ios::sync_with_stdio(false);std::cin.tie(nullptr);std::cout<<std::setprecision(13);}}init;
 using ll=long long; using ull=unsigned long long; using i128=__int128_t;
 using pii=std::pair<int,int>; using pll=std::pair<ll,ll>;

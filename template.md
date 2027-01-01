@@ -49,8 +49,8 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-#pragma region templates
 // ライブラリ出典: https://sorachandu.github.io/sorachandu-library/
+#pragma region templates
 struct Init {
     Init() {
         std::ios::sync_with_stdio(false);
